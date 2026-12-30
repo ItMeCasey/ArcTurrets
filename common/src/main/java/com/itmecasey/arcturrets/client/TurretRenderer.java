@@ -7,8 +7,7 @@ import com.itmecasey.arcturrets.Names;
 import com.itmecasey.arcturrets.block.TurretMountBlockEntity;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
-import java.util.ArrayList;
-import java.util.List;
+import java.util.EnumMap;
 import java.util.Map;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.SubmitNodeCollector;
@@ -27,9 +26,14 @@ import org.jetbrains.annotations.Nullable;
 
 /**
  * Renders the articulated rotating yaw yoke, pitching barrel head with recoil kick,
- * and visible 3D attachment chips mounted to the turret chassis.
+ * and visible 3D attachment chips mounted to the turret chassis with zero per-frame allocations.
  */
 public final class TurretRenderer implements BlockEntityRenderer<TurretMountBlockEntity, TurretRenderer.State> {
+    private static final int CHIP_SLOTS = Names.TURRET_CHIPS.size();
+    private ItemStack cachedServo = ItemStack.EMPTY;
+    private final Map<BarrelType, ItemStack> cachedBarrels = new EnumMap<>(BarrelType.class);
+    private final ItemStack[] cachedChips = new ItemStack[CHIP_SLOTS];
+
     public static final class State extends BlockEntityRenderState {
         Direction facing = Direction.UP;
         float yaw;
@@ -37,9 +41,46 @@ public final class TurretRenderer implements BlockEntityRenderer<TurretMountBloc
         float recoil;
         boolean hasBarrel;
         boolean locked;
+        int chipCount;
         final ItemStackRenderState yoke = new ItemStackRenderState();
         final ItemStackRenderState barrel = new ItemStackRenderState();
-        final List<ItemStackRenderState> attachments = new ArrayList<>();
+        final ItemStackRenderState[] attachments = new ItemStackRenderState[CHIP_SLOTS];
+
+        State() {
+            for (int i = 0; i < CHIP_SLOTS; i++) {
+                attachments[i] = new ItemStackRenderState();
+            }
+        }
+    }
+
+    private ItemStack servoStack() {
+        if (cachedServo.isEmpty()) {
+            Item servoItem = ModContent.items().get("tracking_servo");
+            if (servoItem != null) {
+                cachedServo = new ItemStack(servoItem);
+            }
+        }
+        return cachedServo;
+    }
+
+    private ItemStack barrelStack(BarrelType type) {
+        ItemStack stack = cachedBarrels.get(type);
+        if (stack == null) {
+            Item item = ModContent.items().get(type.id());
+            stack = item != null ? new ItemStack(item) : ItemStack.EMPTY;
+            cachedBarrels.put(type, stack);
+        }
+        return stack;
+    }
+
+    private ItemStack chipStack(int index) {
+        ItemStack stack = cachedChips[index];
+        if (stack == null) {
+            Item item = Augments.chip(Names.TURRET_CHIPS.get(index));
+            stack = item != null ? new ItemStack(item) : ItemStack.EMPTY;
+            cachedChips[index] = stack;
+        }
+        return stack;
     }
 
     @Override
@@ -60,36 +101,30 @@ public final class TurretRenderer implements BlockEntityRenderer<TurretMountBloc
         var resolver = Minecraft.getInstance().getItemModelResolver();
         state.yoke.clear();
         state.barrel.clear();
-        state.attachments.clear();
+        state.chipCount = 0;
 
-        // Yaw yoke uses the tracking_servo procedural 3D model
-        Item servoItem = ModContent.items().get("tracking_servo");
-        if (servoItem != null) {
-            resolver.updateForTopItem(state.yoke, new ItemStack(servoItem),
-                    ItemDisplayContext.NONE, turret.getLevel(), null, 0);
+        ItemStack servo = servoStack();
+        if (!servo.isEmpty()) {
+            resolver.updateForTopItem(state.yoke, servo, ItemDisplayContext.NONE, turret.getLevel(), null, 0);
         }
 
-        // Installed barrel head uses its dedicated procedural 3D model
         BarrelType barrelType = turret.barrel();
         state.hasBarrel = barrelType != null;
         if (barrelType != null) {
-            Item barrelItem = ModContent.items().get(barrelType.id());
-            if (barrelItem != null) {
-                resolver.updateForTopItem(state.barrel, new ItemStack(barrelItem),
-                        ItemDisplayContext.NONE, turret.getLevel(), null, 0);
+            ItemStack barrel = barrelStack(barrelType);
+            if (!barrel.isEmpty()) {
+                resolver.updateForTopItem(state.barrel, barrel, ItemDisplayContext.NONE, turret.getLevel(), null, 0);
             }
         }
 
-        // Visible 3D attachment chips for every fitted upgrade chip
-        Map<String, Integer> chips = turret.chipMap();
-        for (String chipName : Names.TURRET_CHIPS) {
-            if (chips.getOrDefault(chipName, 0) > 0) {
-                Item chipItem = Augments.chip(chipName);
-                if (chipItem != null) {
-                    ItemStackRenderState chipState = new ItemStackRenderState();
-                    resolver.updateForTopItem(chipState, new ItemStack(chipItem),
-                            ItemDisplayContext.NONE, turret.getLevel(), null, 0);
-                    state.attachments.add(chipState);
+        // Zero-allocation chip attachment lookup using turret.chipCount(i)
+        for (int i = 0; i < CHIP_SLOTS; i++) {
+            if (turret.chipCount(i) > 0) {
+                ItemStack chip = chipStack(i);
+                if (!chip.isEmpty()) {
+                    ItemStackRenderState slotState = state.attachments[state.chipCount++];
+                    slotState.clear();
+                    resolver.updateForTopItem(slotState, chip, ItemDisplayContext.NONE, turret.getLevel(), null, 0);
                 }
             }
         }
@@ -101,7 +136,6 @@ public final class TurretRenderer implements BlockEntityRenderer<TurretMountBloc
         poseStack.translate(0.5F, 0.5F, 0.5F);
         applyFaceRotation(poseStack, state.facing);
 
-        // Yaw yoke sits above the static base plinth
         poseStack.translate(0.0F, -0.05F, 0.0F);
         poseStack.rotateDegrees(Axis.YP, state.yaw);
 
@@ -110,19 +144,17 @@ public final class TurretRenderer implements BlockEntityRenderer<TurretMountBloc
         state.yoke.submit(poseStack, collector, state.lightCoords, OverlayTexture.NO_OVERLAY, 0);
         poseStack.popPose();
 
-        // Visible 3D chip attachment modules mounted around the yoke collar
-        int count = state.attachments.size();
+        int count = state.chipCount;
         for (int i = 0; i < count; i++) {
             float angle = (360.0F / Math.max(1, count)) * i;
             poseStack.pushPose();
             poseStack.rotateDegrees(Axis.YP, angle);
             poseStack.translate(0.0F, 0.04F, 0.27F);
             poseStack.scale(0.26F, 0.26F, 0.26F);
-            state.attachments.get(i).submit(poseStack, collector, state.lightCoords, OverlayTexture.NO_OVERLAY, 0);
+            state.attachments[i].submit(poseStack, collector, state.lightCoords, OverlayTexture.NO_OVERLAY, 0);
             poseStack.popPose();
         }
 
-        // Pitching barrel head with recoil kick
         if (state.hasBarrel) {
             poseStack.pushPose();
             poseStack.translate(0.0F, 0.14F, 0.0F);

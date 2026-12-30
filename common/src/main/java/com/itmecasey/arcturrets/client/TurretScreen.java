@@ -57,8 +57,8 @@ public class TurretScreen extends CoreContainerScreen<TurretMenu> {
                 vol -> sendButton(TurretMenu.button(TurretMenu.ACT_SET_VOLUME, vol)),
                 Component.translatable("gui.arcturrets.volume")));
 
-        // Color wheel for plasma/core glow
-        addRenderableWidget(new ColorWheel(x + 54, y + 80, 44, menu::color,
+        // Color wheel for plasma/core glow (sits cleanly above INV_Y=160)
+        addRenderableWidget(new ColorWheel(x + 54, y + 84, 44, menu::color,
                 rgb -> sendButton(TurretMenu.button(TurretMenu.ACT_SET_COLOR, rgb)),
                 Component.translatable("gui.arcturrets.color")));
     }
@@ -77,14 +77,14 @@ public class TurretScreen extends CoreContainerScreen<TurretMenu> {
         int y = panelTop();
         // Frame around the barrel head slot
         Panels.slot(canvas, x + TurretMenu.BARREL_SLOT_X - 1, y + TurretMenu.BARREL_SLOT_Y - 1);
-        // Status line under barrel slot
+        // Status line positioned neatly beneath the gauge/controls, clear of buttons and inventory
         BarrelType barrel = menu.barrel();
         String statusKey = barrel == null ? "gui.arcturrets.status.no_barrel"
                 : !menu.enabled() ? "gui.arcturrets.status.off"
                 : menu.energy() <= 0 ? "gui.arcturrets.status.no_power"
                 : menu.locked() ? "gui.arcturrets.status.locked"
                 : "gui.arcturrets.status.ready";
-        canvas.text(Component.translatable(statusKey), x + 26, y + 50,
+        canvas.text(Component.translatable(statusKey), x + 8, y + 148,
                 canvas.color(menu.locked() ? Color.ACCENT : Color.TEXT_MUTED));
     }
 }

@@ -27,9 +27,9 @@ import org.jetbrains.annotations.Nullable;
 /** Container menu for the Arc Turret mount: 1 barrel slot, 8 Arc Driller chip slots, and settings controls. */
 public class TurretMenu extends AbstractContainerMenu {
     public static final int PANEL_WIDTH = 176;
-    public static final int PANEL_HEIGHT = 222;
+    public static final int PANEL_HEIGHT = 242;
     public static final int INV_X = 8;
-    public static final int INV_Y = 140;
+    public static final int INV_Y = 160;
 
     public static final int BARREL_SLOT_X = 28;
     public static final int BARREL_SLOT_Y = 26;

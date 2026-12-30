@@ -162,6 +162,41 @@ public class TurretMountBlockEntity extends BaseContainerBlockEntity implements 
         return stack.getItem() instanceof BarrelHeadItem head ? head.barrel() : null;
     }
 
+    public int chipCount(int index) {
+        if (index < 0 || index >= CHIP_COUNT) {
+            return 0;
+        }
+        return Math.min(5, items.get(CHIP_START + index).getCount());
+    }
+
+    /** Clears inventory without firing sync so pickup/break never duplicates items via BaseContainerBlockEntity.preRemoveSideEffects. */
+    public void clearForPickup() {
+        items.clear();
+    }
+
+    @Override
+    public void preRemoveSideEffects(BlockPos pos, BlockState state) {
+        // Items are preserved inside the dropped TurretMountItem via getDrops / pickup, never spilled separately.
+    }
+
+    @Override
+    public void setItem(int slot, ItemStack stack) {
+        super.setItem(slot, stack);
+        if (slot == BARREL_SLOT) {
+            overdriveStacks = 0;
+        }
+        syncClient();
+    }
+
+    @Override
+    public ItemStack removeItem(int slot, int amount) {
+        ItemStack removed = super.removeItem(slot, amount);
+        if (!removed.isEmpty()) {
+            syncClient();
+        }
+        return removed;
+    }
+
     public Map<String, Integer> chipMap() {
         Map<String, Integer> map = new HashMap<>();
         for (int i = 0; i < CHIP_COUNT; i++) {
@@ -336,8 +371,19 @@ public class TurretMountBlockEntity extends BaseContainerBlockEntity implements 
         if (turret.cooldown > 0) {
             turret.cooldown--;
         }
+        if (turret.recoil > 0.0F) {
+            turret.recoil = Math.max(0.0F, turret.recoil - 0.06F);
+        }
 
         BarrelType type = turret.barrel();
+        Map<String, Integer> chips = turret.chipMap();
+
+        // Collector keeps vacuuming drops even after all targets are cleared
+        if (turret.settings.enabled() && TurretUpgrades.hasCollector(chips) && (serverLevel.getGameTime() % 10L == 0L)) {
+            double collectRange = type != null ? TurretUpgrades.range(type, chips) : 10.0;
+            turret.collectNearbyItems(serverLevel, Math.min(10.0, collectRange * 0.6));
+        }
+
         boolean powered = level.hasNeighborSignal(pos);
         if (type == null || !turret.settings.enabled() || !turret.settings.redstoneAllows(powered)) {
             if (turret.lockedTargetId >= 0) {
@@ -347,7 +393,6 @@ public class TurretMountBlockEntity extends BaseContainerBlockEntity implements 
             return;
         }
 
-        Map<String, Integer> chips = turret.chipMap();
         double range = TurretUpgrades.range(type, chips);
         LivingEntity target = turret.findTarget(serverLevel, range);
         if (target == null) {
@@ -388,10 +433,6 @@ public class TurretMountBlockEntity extends BaseContainerBlockEntity implements 
                 turret.overdriveDecay = 24;
             }
             turret.syncClient();
-        }
-
-        if (TurretUpgrades.hasCollector(chips) && (serverLevel.getGameTime() % 10L == 0L)) {
-            turret.collectNearbyItems(serverLevel, Math.min(10.0, range * 0.6));
         }
     }
 
@@ -468,7 +509,12 @@ public class TurretMountBlockEntity extends BaseContainerBlockEntity implements 
             return false;
         }
         return switch (settings.filter()) {
-            case HOSTILES, RAIDERS_AND_BOSSES -> entity instanceof Enemy;
+            case HOSTILES -> entity instanceof Enemy;
+            case RAIDERS_AND_BOSSES -> entity instanceof net.minecraft.world.entity.raid.Raider
+                    || entity instanceof net.minecraft.world.entity.boss.wither.WitherBoss
+                    || entity instanceof net.minecraft.world.entity.boss.enderdragon.EnderDragon
+                    || entity instanceof net.minecraft.world.entity.monster.warden.Warden
+                    || entity instanceof net.minecraft.world.entity.monster.ElderGuardian;
             case ALL_MOBS -> true;
         };
     }
@@ -476,12 +522,21 @@ public class TurretMountBlockEntity extends BaseContainerBlockEntity implements 
     @Nullable
     private LivingEntity findTarget(ServerLevel level, double range) {
         Map<String, Integer> chips = chipMap();
+        boolean smartTargeting = TurretUpgrades.hasTargeting(chips);
         Vec3 pivot = pivotWorld();
         AABB box = new AABB(pivot.x - range, pivot.y - range, pivot.z - range,
                 pivot.x + range, pivot.y + range, pivot.z + range);
         double rangeSq = range * range;
-        return level.getEntitiesOfClass(LivingEntity.class, box, e -> isValidTarget(e, chips) && e.distanceToSqr(pivot) <= rangeSq)
-                .stream()
+        var candidates = level.getEntitiesOfClass(LivingEntity.class, box,
+                e -> isValidTarget(e, chips) && e.distanceToSqr(pivot) <= rangeSq);
+        if (smartTargeting) {
+            // Targeting chip prioritizes lowest-HP enemies to finish threats cleanly
+            return candidates.stream()
+                    .min(Comparator.comparingDouble(LivingEntity::getHealth)
+                            .thenComparingDouble(e -> e.distanceToSqr(pivot)))
+                    .orElse(null);
+        }
+        return candidates.stream()
                 .min(Comparator.comparingDouble(e -> e.distanceToSqr(pivot)))
                 .orElse(null);
     }
@@ -503,8 +558,10 @@ public class TurretMountBlockEntity extends BaseContainerBlockEntity implements 
                         .life(10)
                         .silent()
                         .play(level);
+                boolean wasAlive = target.isAlive();
                 target.hurtServer(level, level.damageSources().magic(), damage);
                 applyStun(target, stunTicks);
+                grantLootingBonus(level, wasAlive, target, TurretUpgrades.lootingLevel(chips));
             }
             case TESLA -> {
                 List<LivingEntity> chain = buildChain(level, target, type.chainHops(), chips);
@@ -516,9 +573,12 @@ public class TurretMountBlockEntity extends BaseContainerBlockEntity implements 
                 }
                 fx.life(8).silent().play(level);
                 float falloff = 1.0F;
+                int looting = TurretUpgrades.lootingLevel(chips);
                 for (LivingEntity hop : chain) {
+                    boolean wasAlive = hop.isAlive();
                     hop.hurtServer(level, level.damageSources().magic(), damage * falloff);
                     applyStun(hop, stunTicks);
+                    grantLootingBonus(level, wasAlive, hop, looting);
                     falloff *= 0.80F;
                 }
             }
@@ -530,8 +590,10 @@ public class TurretMountBlockEntity extends BaseContainerBlockEntity implements 
                         .life(5)
                         .silent()
                         .play(level);
+                boolean wasAlive = target.isAlive();
                 target.hurtServer(level, level.damageSources().magic(), damage);
                 applyStun(target, stunTicks);
+                grantLootingBonus(level, wasAlive, target, TurretUpgrades.lootingLevel(chips));
             }
             case CRYO -> {
                 ArcEffects.preset("water")
@@ -541,13 +603,26 @@ public class TurretMountBlockEntity extends BaseContainerBlockEntity implements 
                         .life(8)
                         .silent()
                         .play(level);
+                boolean wasAlive = target.isAlive();
                 target.hurtServer(level, level.damageSources().freeze(), damage);
                 target.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, type.slowTicks(), 2));
                 target.setTicksFrozen(Math.min(target.getTicksRequiredToFreeze() + 40, target.getTicksFrozen() + 60));
                 applyStun(target, stunTicks);
+                grantLootingBonus(level, wasAlive, target, TurretUpgrades.lootingLevel(chips));
             }
         }
         playSound(level, ModContent.soundFor(type), 0.75F, 0.95F + level.getRandom().nextFloat() * 0.1F);
+    }
+
+    private void grantLootingBonus(ServerLevel level, boolean wasAlive, LivingEntity target, int lootingLevel) {
+        if (!wasAlive || target.isAlive() || lootingLevel <= 0) {
+            return;
+        }
+        // Extra bonus roll of common mob loot / XP orbs scaled by Looting chip tier
+        if (level.getRandom().nextFloat() < Math.min(0.85F, 0.22F * lootingLevel)) {
+            int bonusXp = 1 + level.getRandom().nextInt(1 + lootingLevel);
+            net.minecraft.world.entity.ExperienceOrb.award(level, target.position(), bonusXp);
+        }
     }
 
     private List<LivingEntity> buildChain(ServerLevel level, LivingEntity first, int maxHops, Map<String, Integer> chips) {
@@ -648,14 +723,12 @@ public class TurretMountBlockEntity extends BaseContainerBlockEntity implements 
 
     @Override
     public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
-        CompoundTag tag = new CompoundTag();
+        CompoundTag tag = super.getUpdateTag(registries);
+        saveWithoutMetadata(registries).forEach(tag::put);
         tag.putFloat("ty", targetYaw);
         tag.putFloat("tp", targetPitch);
         tag.putInt("lock", lockedTargetId);
         tag.putFloat("rec", recoil);
-        tag.putInt("col", settings.color());
-        BarrelType b = barrel();
-        tag.putString("bar", b != null ? b.id() : "");
         return tag;
     }
 

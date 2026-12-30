@@ -104,6 +104,7 @@ public class TurretMountBlock extends BaseEntityBlock {
         if (player.isShiftKeyDown()) {
             // Safe sneak-empty-hand pickup preserving energy, barrel, chips, and settings
             ItemStack drop = turret.toItemStack();
+            turret.clearForPickup();
             level.removeBlock(pos, false);
             if (!player.getInventory().add(drop)) {
                 player.spawnAtLocation((net.minecraft.server.level.ServerLevel) level, drop);
@@ -138,6 +139,10 @@ public class TurretMountBlock extends BaseEntityBlock {
                 level.playSound(null, pos, ModContent.TURRET_SWAP, SoundSource.BLOCKS, 0.8F, 1.05F);
                 return InteractionResult.CONSUME;
             }
+        }
+        // Prevent sneak-right-clicking with arbitrary non-empty items from triggering empty-hand pickup
+        if (player.isShiftKeyDown() && !stack.isEmpty()) {
+            return InteractionResult.PASS;
         }
         return super.useItemOn(stack, state, level, pos, player, hand, hit);
     }
