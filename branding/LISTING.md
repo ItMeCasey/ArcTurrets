@@ -1,6 +1,6 @@
 # CurseForge Listing Kit — Arc Turrets
 
-- **Project ID:** *(pending creation — awaiting Casey's confirmation before clicking Create)*
+- **Project ID:** `1920240` (created at `https://authors.curseforge.com/#/projects/1920240/files`)
 - **Name:** Arc Turrets
 - **Slug:** `arc-turrets`
 - **Logo:** `branding/icon/icon_512.png` (3 options saved in `branding/icon/option_1.png`, `option_2.png`, `option_3.png`)

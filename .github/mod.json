@@ -2,7 +2,7 @@
   "id": "arcturrets",
   "name": "Arc Turrets",
   "curseforge": {
-    "project_id": 0,
+    "project_id": 1920240,
     "requires": [
       "barely-core",
       "arc-driller",
