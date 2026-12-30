@@ -3,20 +3,26 @@
   "category": "upgrade",
   "ingredients": [
     {
-      "ingredient": "minecraft:redstone",
+      "ingredient": {
+        "item": "minecraft:redstone"
+      },
       "count": 2
     },
     {
-      "ingredient": "minecraft:copper_ingot",
+      "ingredient": {
+        "item": "minecraft:copper_ingot"
+      },
       "count": 4
     },
     {
-      "ingredient": "minecraft:amethyst_shard",
+      "ingredient": {
+        "item": "minecraft:amethyst_shard"
+      },
       "count": 2
     }
   ],
   "result": {
-    "id": "arcturrets:static_stun_upgrade",
-    "count": 1
+    "count": 1,
+    "item": "arcturrets:static_stun_upgrade"
   }
 }

@@ -3,20 +3,26 @@
   "category": "assembly",
   "ingredients": [
     {
-      "ingredient": "arcturrets:coil_housing",
+      "ingredient": {
+        "item": "arcturrets:coil_housing"
+      },
       "count": 2
     },
     {
-      "ingredient": "minecraft:copper_block",
+      "ingredient": {
+        "item": "minecraft:copper_block"
+      },
       "count": 1
     },
     {
-      "ingredient": "minecraft:redstone",
+      "ingredient": {
+        "item": "minecraft:redstone"
+      },
       "count": 4
     }
   ],
   "result": {
-    "id": "arcturrets:tesla_barrel",
-    "count": 1
+    "count": 1,
+    "item": "arcturrets:tesla_barrel"
   }
 }

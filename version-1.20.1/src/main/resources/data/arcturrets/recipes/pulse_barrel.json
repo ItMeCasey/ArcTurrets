@@ -3,20 +3,26 @@
   "category": "assembly",
   "ingredients": [
     {
-      "ingredient": "arcturrets:coil_housing",
+      "ingredient": {
+        "item": "arcturrets:coil_housing"
+      },
       "count": 1
     },
     {
-      "ingredient": "minecraft:gold_ingot",
+      "ingredient": {
+        "item": "minecraft:gold_ingot"
+      },
       "count": 2
     },
     {
-      "ingredient": "minecraft:emerald",
+      "ingredient": {
+        "item": "minecraft:emerald"
+      },
       "count": 1
     }
   ],
   "result": {
-    "id": "arcturrets:pulse_barrel",
-    "count": 1
+    "count": 1,
+    "item": "arcturrets:pulse_barrel"
   }
 }

@@ -3,24 +3,32 @@
   "category": "assembly",
   "ingredients": [
     {
-      "ingredient": "arcturrets:turret_mount",
+      "ingredient": {
+        "item": "arcturrets:turret_mount"
+      },
       "count": 2
     },
     {
-      "ingredient": "arcturrets:railgun_barrel",
+      "ingredient": {
+        "item": "arcturrets:railgun_barrel"
+      },
       "count": 2
     },
     {
-      "ingredient": "minecraft:netherite_ingot",
+      "ingredient": {
+        "item": "minecraft:netherite_ingot"
+      },
       "count": 1
     },
     {
-      "ingredient": "minecraft:diamond_block",
+      "ingredient": {
+        "item": "minecraft:diamond_block"
+      },
       "count": 1
     }
   ],
   "result": {
-    "id": "arcturrets:siege_cannon",
-    "count": 1
+    "count": 1,
+    "item": "arcturrets:siege_cannon"
   }
 }

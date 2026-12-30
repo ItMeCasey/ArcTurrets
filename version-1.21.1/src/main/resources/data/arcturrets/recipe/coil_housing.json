@@ -1,0 +1,28 @@
+{
+  "type": "arcdriller:assembly",
+  "category": "part",
+  "ingredients": [
+    {
+      "ingredient": {
+        "item": "arcdriller:copper_coil"
+      },
+      "count": 2
+    },
+    {
+      "ingredient": {
+        "item": "minecraft:copper_ingot"
+      },
+      "count": 4
+    },
+    {
+      "ingredient": {
+        "item": "minecraft:quartz"
+      },
+      "count": 2
+    }
+  ],
+  "result": {
+    "id": "arcturrets:coil_housing",
+    "count": 1
+  }
+}

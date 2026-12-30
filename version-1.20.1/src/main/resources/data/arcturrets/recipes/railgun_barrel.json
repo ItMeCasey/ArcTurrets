@@ -3,20 +3,26 @@
   "category": "assembly",
   "ingredients": [
     {
-      "ingredient": "arcturrets:coil_housing",
+      "ingredient": {
+        "item": "arcturrets:coil_housing"
+      },
       "count": 1
     },
     {
-      "ingredient": "minecraft:iron_ingot",
+      "ingredient": {
+        "item": "minecraft:iron_ingot"
+      },
       "count": 4
     },
     {
-      "ingredient": "minecraft:diamond",
+      "ingredient": {
+        "item": "minecraft:diamond"
+      },
       "count": 1
     }
   ],
   "result": {
-    "id": "arcturrets:railgun_barrel",
-    "count": 1
+    "count": 1,
+    "item": "arcturrets:railgun_barrel"
   }
 }

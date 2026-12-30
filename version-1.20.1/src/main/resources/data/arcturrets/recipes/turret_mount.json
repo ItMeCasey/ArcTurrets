@@ -3,20 +3,26 @@
   "category": "assembly",
   "ingredients": [
     {
-      "ingredient": "arcturrets:mount_frame",
+      "ingredient": {
+        "item": "arcturrets:mount_frame"
+      },
       "count": 1
     },
     {
-      "ingredient": "arcturrets:tracking_servo",
+      "ingredient": {
+        "item": "arcturrets:tracking_servo"
+      },
       "count": 1
     },
     {
-      "ingredient": "arcturrets:coil_housing",
+      "ingredient": {
+        "item": "arcturrets:coil_housing"
+      },
       "count": 1
     }
   ],
   "result": {
-    "id": "arcturrets:turret_mount",
-    "count": 1
+    "count": 1,
+    "item": "arcturrets:turret_mount"
   }
 }

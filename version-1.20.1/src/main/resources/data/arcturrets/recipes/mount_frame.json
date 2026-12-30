@@ -3,20 +3,26 @@
   "category": "part",
   "ingredients": [
     {
-      "ingredient": "minecraft:iron_ingot",
+      "ingredient": {
+        "item": "minecraft:iron_ingot"
+      },
       "count": 4
     },
     {
-      "ingredient": "minecraft:copper_ingot",
+      "ingredient": {
+        "item": "minecraft:copper_ingot"
+      },
       "count": 2
     },
     {
-      "ingredient": "minecraft:obsidian",
+      "ingredient": {
+        "item": "minecraft:obsidian"
+      },
       "count": 1
     }
   ],
   "result": {
-    "id": "arcturrets:mount_frame",
-    "count": 1
+    "count": 1,
+    "item": "arcturrets:mount_frame"
   }
 }

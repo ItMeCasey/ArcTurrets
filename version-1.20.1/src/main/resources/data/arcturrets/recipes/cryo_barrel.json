@@ -3,20 +3,26 @@
   "category": "assembly",
   "ingredients": [
     {
-      "ingredient": "arcturrets:coil_housing",
+      "ingredient": {
+        "item": "arcturrets:coil_housing"
+      },
       "count": 1
     },
     {
-      "ingredient": "minecraft:packed_ice",
+      "ingredient": {
+        "item": "minecraft:packed_ice"
+      },
       "count": 4
     },
     {
-      "ingredient": "minecraft:iron_ingot",
+      "ingredient": {
+        "item": "minecraft:iron_ingot"
+      },
       "count": 2
     }
   ],
   "result": {
-    "id": "arcturrets:cryo_barrel",
-    "count": 1
+    "count": 1,
+    "item": "arcturrets:cryo_barrel"
   }
 }
