@@ -4,19 +4,13 @@
 
 &nbsp;
 
-&nbsp;
-
 **Modular articulated defense turrets, six swappable weapon barrels, a pilotable Siege Cannon, and Arc Driller upgrade chips.**
 
 Mount automated turrets on any floor, wall, or ceiling, power them with Forge Energy or an Arc Wireless Charger, and customize their beam color, sound, targeting, and upgrade chips.
 
 &nbsp;
 
-&nbsp;
-
 ![Features](https://raw.githubusercontent.com/ItMeCasey/ArcTurrets/main/branding/banners/h_features.png)
-
-&nbsp;
 
 &nbsp;
 
@@ -28,11 +22,7 @@ Mount automated turrets on any floor, wall, or ceiling, power them with Forge En
 
 &nbsp;
 
-&nbsp;
-
 ![Barrel Heads](https://raw.githubusercontent.com/ItMeCasey/ArcTurrets/main/branding/banners/h_barrels.png)
-
-&nbsp;
 
 &nbsp;
 
@@ -45,11 +35,7 @@ Mount automated turrets on any floor, wall, or ceiling, power them with Forge En
 
 &nbsp;
 
-&nbsp;
-
 ![Upgrade Chips](https://raw.githubusercontent.com/ItMeCasey/ArcTurrets/main/branding/banners/h_upgrades.png)
-
-&nbsp;
 
 &nbsp;
 
@@ -59,11 +45,7 @@ Mount automated turrets on any floor, wall, or ceiling, power them with Forge En
 
 &nbsp;
 
-&nbsp;
-
 ![FAQ](https://raw.githubusercontent.com/ItMeCasey/ArcTurrets/main/branding/banners/h_faq.png)
-
-&nbsp;
 
 &nbsp;
 
