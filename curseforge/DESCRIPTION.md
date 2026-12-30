@@ -2,19 +2,11 @@
 
 [![Wiki](https://img.shields.io/badge/Wiki-Read-2ea44f)](https://itmecasey.com/wiki/arcturrets/) [![GitHub](https://img.shields.io/badge/GitHub-Source-181717?logo=github&logoColor=white)](https://github.com/ItMeCasey/ArcTurrets)
 
-&nbsp;
-
 **Modular articulated defense turrets, six swappable weapon barrels, a pilotable Siege Cannon, and Arc Driller upgrade chips.**
 
 Mount automated turrets on any floor, wall, or ceiling, power them with Forge Energy or an Arc Wireless Charger, and customize their beam color, sound, targeting, and upgrade chips.
 
-&nbsp;
-
-&nbsp;
-
 ![Features](https://raw.githubusercontent.com/ItMeCasey/ArcTurrets/main/branding/banners/h_features.png)
-
-&nbsp;
 
 - **Modular Turret Mount:** Places on any floor, wall, or ceiling with smooth 360° tracking, idle scan sweep, and recoil kick. Safe pickup preserves energy, barrel, chips, and settings.
 - **Six Swappable Barrel Heads:** Swap barrels through the UI slot or by sneak-right-clicking directly in-world.
@@ -22,13 +14,7 @@ Mount automated turrets on any floor, wall, or ceiling, power them with Forge En
 - **BarelyCore Interface:** Includes an Energy Gauge, Barrel Slot, Upgrade Strip, On/Off toggle, Redstone Mode, Targeting Filter, Volume Slider, and live Glow Color Wheel.
 - **Arc Turrets Field Manual:** In-game guide book covering every barrel, upgrade chip, mechanic, and recipe with clickable viewer integration.
 
-&nbsp;
-
-&nbsp;
-
 ![Barrel Heads](https://raw.githubusercontent.com/ItMeCasey/ArcTurrets/main/branding/banners/h_barrels.png)
-
-&nbsp;
 
 - **Railgun:** Instant single-target piercing plasma beam for heavy threats.
 - **Chain-Tesla:** Crackling lightning arc that jumps between nearby mobs.
@@ -37,25 +23,13 @@ Mount automated turrets on any floor, wall, or ceiling, power them with Forge En
 - **Missile Pod:** Quad-tube pod firing curved seeking energy missiles with shockwave splash.
 - **Flamethrower:** Close-range inferno jet that ignites mobs, flammable blocks, and players.
 
-&nbsp;
-
-&nbsp;
-
 ![Upgrade Chips](https://raw.githubusercontent.com/ItMeCasey/ArcTurrets/main/branding/banners/h_upgrades.png)
-
-&nbsp;
 
 - **Shared Arc Driller Chips:** Range, Speed/Overdrive, Capacity, and Efficiency.
 - **Arc Turrets Tactical Chips:** Targeting (low-HP priority), Looting (bonus XP drops), Collector (pulls nearby drops even when idle), Static Stun (bonus damage & slow), and Muffler (stacks 1–5 down to completely silent).
 - Fitted chips appear as **visible 3D attachments** around the turret collar.
 
-&nbsp;
-
-&nbsp;
-
 ![FAQ](https://raw.githubusercontent.com/ItMeCasey/ArcTurrets/main/branding/banners/h_faq.png)
-
-&nbsp;
 
 **Can I use this in my modpack?** Yes! It is MIT licensed.
 
