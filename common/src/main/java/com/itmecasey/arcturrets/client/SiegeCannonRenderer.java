@@ -19,7 +19,7 @@ import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
 
 /** Renders the massive articulated Siege Cannon barrel & turret head atop its heavy plinth. */
-public final class SiegeCannonRenderer implements BlockEntityRenderer<SiegeCannonBlockEntity, SiegeCannonRenderer.State> {
+public class SiegeCannonRenderer implements BlockEntityRenderer<SiegeCannonBlockEntity, SiegeCannonRenderer.State> {
     private ItemStack cachedHead = ItemStack.EMPTY;
 
     public static final class State extends BlockEntityRenderState {
@@ -62,11 +62,6 @@ public final class SiegeCannonRenderer implements BlockEntityRenderer<SiegeCanno
     @Override
     public boolean shouldRenderOffScreen() {
         return true;
-    }
-
-    @Override
-    public net.minecraft.world.phys.AABB getRenderBoundingBox(SiegeCannonBlockEntity cannon) {
-        return net.minecraft.world.phys.AABB.INFINITE;
     }
 
     @Override

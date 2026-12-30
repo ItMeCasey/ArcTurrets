@@ -707,7 +707,7 @@ public class TurretMountBlockEntity extends BaseContainerBlockEntity implements 
                     if (level.isEmptyBlock(p)) {
                         for (Direction d : Direction.values()) {
                             BlockPos neighbor = p.relative(d);
-                            if (level.getBlockState(neighbor).isFlammable(level, neighbor, d.getOpposite())) {
+                            if (isFlammableBlock(level.getBlockState(neighbor))) {
                                 level.setBlock(p, net.minecraft.world.level.block.Blocks.FIRE.defaultBlockState(), 3);
                                 break;
                             }
@@ -768,6 +768,16 @@ public class TurretMountBlockEntity extends BaseContainerBlockEntity implements 
                 it.remove();
             }
         }
+    }
+
+    private static boolean isFlammableBlock(BlockState state) {
+        return state.is(net.minecraft.tags.BlockTags.LOGS)
+                || state.is(net.minecraft.tags.BlockTags.PLANKS)
+                || state.is(net.minecraft.tags.BlockTags.WOOL)
+                || state.is(net.minecraft.tags.BlockTags.LEAVES)
+                || state.is(net.minecraft.tags.BlockTags.WOODEN_FENCES)
+                || state.is(net.minecraft.tags.BlockTags.WOODEN_SLABS)
+                || state.is(net.minecraft.tags.BlockTags.WOODEN_STAIRS);
     }
 
     private void grantLootingBonus(ServerLevel level, boolean wasAlive, LivingEntity target, int lootingLevel) {

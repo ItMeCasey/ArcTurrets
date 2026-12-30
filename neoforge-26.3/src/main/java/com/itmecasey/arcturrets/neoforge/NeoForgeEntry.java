@@ -12,6 +12,12 @@ public final class NeoForgeEntry {
     public NeoForgeEntry() {
         ArcTurrets.init();
         if (FMLEnvironment.getDist() == Dist.CLIENT) {
+            ArcTurretsClient.siegeRenderer = () -> new com.itmecasey.arcturrets.client.SiegeCannonRenderer() {
+                @Override
+                public net.minecraft.world.phys.AABB getRenderBoundingBox(com.itmecasey.arcturrets.block.SiegeCannonBlockEntity cannon) {
+                    return net.minecraft.world.phys.AABB.INFINITE;
+                }
+            };
             ArcTurretsClient.init();
         }
         if (System.getenv("MOD_SELFTEST") != null) {

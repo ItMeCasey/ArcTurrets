@@ -11,10 +11,13 @@ public final class ArcTurretsClient {
     private ArcTurretsClient() {
     }
 
+    /** Loader hook so NeoForge can return AABB.INFINITE for the oversized Siege Cannon. */
+    public static java.util.function.Supplier<SiegeCannonRenderer> siegeRenderer = SiegeCannonRenderer::new;
+
     public static void init() {
         BarelyCoreClient.screen(Menus.TURRET, TurretScreen::new);
         BarelyCoreClient.blockEntityRenderer(() -> ModContent.TURRET_ENTITY, context -> new TurretRenderer());
-        BarelyCoreClient.blockEntityRenderer(() -> ModContent.SIEGE_ENTITY, context -> new SiegeCannonRenderer());
+        BarelyCoreClient.blockEntityRenderer(() -> ModContent.SIEGE_ENTITY, context -> siegeRenderer.get());
         BarelyCoreClient.hudLayer(net.minecraft.resources.Identifier.fromNamespaceAndPath(com.itmecasey.arcturrets.ModInfo.ID, "siege_reticle"), SiegeHud::render);
         final int[] fireDelay = {0};
         BarelyCoreClient.tick(mc -> {
