@@ -201,7 +201,7 @@ public final class Showcase {
             turret.swapBarrel(new ItemStack(ModContent.items().get(barrel.id())));
             int slot = TurretMountBlockEntity.CHIP_START;
             for (var entry : com.itmecasey.arcturrets.Names.TURRET_CHIPS) {
-                int count = chips.getOrDefault(entry, 0);
+                int count = "muffler".equals(entry) ? 5 : chips.getOrDefault(entry, 0);
                 if (count > 0) {
                     Item chipItem = Augments.chip(entry);
                     if (chipItem != null) {
