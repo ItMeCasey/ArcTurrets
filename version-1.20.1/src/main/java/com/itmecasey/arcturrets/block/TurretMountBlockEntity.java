@@ -329,7 +329,7 @@ public class TurretMountBlockEntity extends BaseContainerBlockEntity implements 
                 if (count > 0) {
                     net.minecraft.world.item.Item chipItem = com.itmecasey.arcdriller.Augments.chip(name);
                     if (chipItem != null) {
-                        items.set(CHIP_START + i, new ItemStack(chipItem, Math.min(chipItem.getMaxStackSize(), count)));
+                        items.set(CHIP_START + i, new ItemStack(chipItem, Math.min(new ItemStack(chipItem).getMaxStackSize(), count)));
                     }
                 }
             }

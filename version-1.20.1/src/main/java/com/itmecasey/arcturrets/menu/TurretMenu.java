@@ -83,7 +83,7 @@ public class TurretMenu extends AbstractContainerMenu {
                 @Override
                 public int getMaxStackSize(ItemStack stack) {
                     Item expected = Augments.chip(Names.TURRET_CHIPS.get(chipIndex));
-                    return expected != null ? expected.getMaxStackSize() : 5;
+                    return expected != null ? new ItemStack(expected).getMaxStackSize() : 5;
                 }
             });
         }

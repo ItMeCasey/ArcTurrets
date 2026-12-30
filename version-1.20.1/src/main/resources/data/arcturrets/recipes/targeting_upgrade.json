@@ -1,0 +1,22 @@
+{
+  "type": "arcdriller:assembly",
+  "category": "upgrade",
+  "ingredients": [
+    {
+      "ingredient": "minecraft:redstone",
+      "count": 2
+    },
+    {
+      "ingredient": "minecraft:ender_pearl",
+      "count": 1
+    },
+    {
+      "ingredient": "minecraft:gold_nugget",
+      "count": 4
+    }
+  ],
+  "result": {
+    "id": "arcturrets:targeting_upgrade",
+    "count": 1
+  }
+}

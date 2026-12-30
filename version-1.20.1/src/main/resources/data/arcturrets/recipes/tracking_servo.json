@@ -1,0 +1,22 @@
+{
+  "type": "arcdriller:assembly",
+  "category": "part",
+  "ingredients": [
+    {
+      "ingredient": "minecraft:iron_ingot",
+      "count": 2
+    },
+    {
+      "ingredient": "minecraft:redstone",
+      "count": 4
+    },
+    {
+      "ingredient": "arcdriller:copper_coil",
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "arcturrets:tracking_servo",
+    "count": 1
+  }
+}

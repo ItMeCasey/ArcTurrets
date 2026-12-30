@@ -15,7 +15,9 @@ java.toolchain.languageVersion = JavaLanguageVersion.of(17)
 sourceSets {
     main {
         java.srcDir '../version-1.20.1/src/main/java'
+        resources.srcDir '../version-1.20.1/src/main/resources'
         resources.srcDir '../common/src/main/resources'
+        resources.exclude 'data/arcturrets/loot_table/**', 'data/arcturrets/recipe/**'
         java.exclude '**/compat/smwti/**'
     }
     test {
