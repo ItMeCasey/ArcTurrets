@@ -2,7 +2,6 @@ package com.itmecasey.arcturrets.neoforge;
 
 import com.itmecasey.arcturrets.ArcTurrets;
 import com.itmecasey.arcturrets.ModInfo;
-import com.itmecasey.arcturrets.client.ArcTurretsClient;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.loading.FMLEnvironment;
@@ -12,13 +11,7 @@ public final class NeoForgeEntry {
     public NeoForgeEntry() {
         ArcTurrets.init();
         if (FMLEnvironment.getDist() == Dist.CLIENT) {
-            ArcTurretsClient.siegeRenderer = () -> new com.itmecasey.arcturrets.client.SiegeCannonRenderer() {
-                @Override
-                public net.minecraft.world.phys.AABB getRenderBoundingBox(com.itmecasey.arcturrets.block.SiegeCannonBlockEntity cannon) {
-                    return net.minecraft.world.phys.AABB.INFINITE;
-                }
-            };
-            ArcTurretsClient.init();
+            NeoForgeClientInit.init();
         }
         if (System.getenv("MOD_SELFTEST") != null) {
             try {
