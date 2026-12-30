@@ -183,9 +183,9 @@ def make_turret_mount():
     # Copper coil rings stacked around pedestal
     for y in (3.5, 4.3, 5.1):
         e.append(box(2.9, y, 2.9, 13.1, y + 0.45, 13.1, "copper"))
-    # Corner trim ribs
-    for rx, rz in [(2.8, 2.8), (12.0, 2.8), (2.8, 12.0), (12.0, 12.0)]:
-        e.append(box(rx, 3.1, rz, rx + 1.2, 5.8, rz + 1.2, "trim"))
+    # Corner trim ribs (sit proud of the pedestal and start above the hazard collar)
+    for rx, rz in [(2.75, 2.75), (12.05, 2.75), (2.75, 12.05), (12.05, 12.05)]:
+        e.append(box(rx, 3.22, rz, rx + 1.2, 5.8, rz + 1.2, "trim"))
     # Side brass terminal contacts
     e.append(box(2.2, 3.7, 6.2, 3.2, 4.9, 9.8, "bronze"))
     e.append(box(12.8, 3.7, 6.2, 13.8, 4.9, 9.8, "bronze"))
@@ -268,7 +268,7 @@ def make_pulse_barrel():
     e = []
     e.append(box(4.8, 5.8, 2.0, 11.2, 10.2, 7.2, "metal"))
     e.append(box(4.5, 5.5, 2.4, 11.5, 10.5, 3.6, "trim"))
-    e.append(box(5.0, 6.0, 6.2, 11.0, 10.0, 7.2, "bronze"))
+    e.append(box(5.0, 6.0, 6.2, 11.0, 10.0, 7.25, "bronze"))
     # Twin stubby rapid barrels
     e.append(box(5.2, 7.0, 7.25, 7.0, 9.0, 14.6, "steel"))
     e.append(box(9.0, 7.0, 7.25, 10.8, 9.0, 14.6, "steel"))
