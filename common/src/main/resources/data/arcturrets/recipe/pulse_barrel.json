@@ -1,0 +1,22 @@
+{
+  "type": "arcdriller:assembly",
+  "category": "assembly",
+  "ingredients": [
+    {
+      "ingredient": "arcturrets:coil_housing",
+      "count": 1
+    },
+    {
+      "ingredient": "minecraft:gold_ingot",
+      "count": 2
+    },
+    {
+      "ingredient": "minecraft:emerald",
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "arcturrets:pulse_barrel",
+    "count": 1
+  }
+}

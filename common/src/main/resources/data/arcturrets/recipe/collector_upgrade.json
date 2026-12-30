@@ -1,0 +1,22 @@
+{
+  "type": "arcdriller:assembly",
+  "category": "upgrade",
+  "ingredients": [
+    {
+      "ingredient": "minecraft:redstone",
+      "count": 2
+    },
+    {
+      "ingredient": "minecraft:hopper",
+      "count": 1
+    },
+    {
+      "ingredient": "minecraft:ender_pearl",
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "arcturrets:collector_upgrade",
+    "count": 1
+  }
+}

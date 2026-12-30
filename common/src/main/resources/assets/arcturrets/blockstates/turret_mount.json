@@ -1,0 +1,30 @@
+{
+  "variants": {
+    "facing=up": {
+      "model": "arcturrets:block/turret_mount"
+    },
+    "facing=down": {
+      "model": "arcturrets:block/turret_mount",
+      "x": 180
+    },
+    "facing=south": {
+      "model": "arcturrets:block/turret_mount",
+      "x": 90
+    },
+    "facing=north": {
+      "model": "arcturrets:block/turret_mount",
+      "x": 90,
+      "y": 180
+    },
+    "facing=east": {
+      "model": "arcturrets:block/turret_mount",
+      "x": 90,
+      "y": 90
+    },
+    "facing=west": {
+      "model": "arcturrets:block/turret_mount",
+      "x": 90,
+      "y": 270
+    }
+  }
+}
