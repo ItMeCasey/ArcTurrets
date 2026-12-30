@@ -157,6 +157,14 @@ public class SiegeCannonBlockEntity extends BlockEntity {
         cooldown = 22;
     }
 
+    @Override
+    public void preRemoveSideEffects(BlockPos pos, BlockState state) {
+        if (seatEntity != null && seatEntity.isAlive()) {
+            seatEntity.discard();
+            seatEntity = null;
+        }
+    }
+
     /** Called by the server payload handler to locate the Siege Cannon the player is currently riding. */
     @Nullable
     public static SiegeCannonBlockEntity riddenBy(Player player) {
@@ -167,8 +175,11 @@ public class SiegeCannonBlockEntity extends BlockEntity {
         BlockPos base = BlockPos.containing(vehicle.position());
         for (int dy = 0; dy <= 3; dy++) {
             BlockPos pos = base.above(dy);
-            if (serverLevel.getBlockEntity(pos) instanceof SiegeCannonBlockEntity cannon && cannon.seatEntity == vehicle) {
-                return cannon;
+            if (serverLevel.getBlockEntity(pos) instanceof SiegeCannonBlockEntity cannon) {
+                if (cannon.seatEntity == vehicle || (cannon.seatEntity == null && vehicle instanceof ArmorStand)) {
+                    cannon.seatEntity = vehicle;
+                    return cannon;
+                }
             }
         }
         return null;

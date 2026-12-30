@@ -93,7 +93,8 @@ public class FieldManualScreen extends CoreContainerScreen<FieldManualMenu> {
         return List.of(
                 new Chapter("start", stack("field_manual"), List.of(text("start.1"), text("start.2"))),
                 new Chapter("barrels", stack("railgun_barrel"), List.of(
-                        text("barrels.railgun"), text("barrels.tesla"), text("barrels.pulse"), text("barrels.cryo"))),
+                        text("barrels.railgun"), text("barrels.tesla"), text("barrels.pulse"),
+                        text("barrels.cryo"), text("barrels.missile"), text("barrels.flamethrower"))),
                 new Chapter("power", stack("turret_mount"), List.of(text("power.1"), text("power.2"))),
                 new Chapter("settings", stack("tracking_servo"), List.of(text("settings.1"), text("settings.2"))),
                 new Chapter("upgrades", stack("targeting_upgrade"), List.of(
@@ -107,10 +108,14 @@ public class FieldManualScreen extends CoreContainerScreen<FieldManualMenu> {
                         recipe("tesla_barrel", housing, "minecraft:copper_block", housing, red, red, red, "", "", ""),
                         recipe("pulse_barrel", gold, "minecraft:emerald", gold, "", housing, "", "", "", ""),
                         recipe("cryo_barrel", "minecraft:packed_ice", "minecraft:packed_ice", iron, iron, housing, "minecraft:packed_ice", "", "", ""),
+                        recipe("missile_barrel", housing, "minecraft:firework_rocket", housing, gold, gold, "", "", "", ""),
+                        recipe("flamethrower_barrel", housing, "minecraft:blaze_rod", "minecraft:blaze_rod", copper, copper, "", "", "", ""),
+                        recipe("siege_cannon", "arcturrets:turret_mount", "arcturrets:railgun_barrel", "minecraft:netherite_ingot", "arcturrets:turret_mount", "arcturrets:railgun_barrel", "minecraft:diamond_block", "", "", ""),
                         recipe("targeting_upgrade", red, pearl, red, "minecraft:gold_nugget", "minecraft:gold_nugget", "", "", "", ""),
                         recipe("looting_upgrade", red, "minecraft:lapis_lazuli", red, gold, "", "", "", "", ""),
                         recipe("collector_upgrade", red, "minecraft:hopper", red, pearl, "", "", "", "", ""),
                         recipe("static_stun_upgrade", red, "minecraft:amethyst_shard", red, copper, copper, "", "", "", ""),
+                        recipe("muffler_upgrade", red, "minecraft:white_wool", red, iron, "", "", "", "", ""),
                         recipe("field_manual", "minecraft:book", copper, "", "", "", "", "", "", ""))));
     }
 
@@ -187,7 +192,7 @@ public class FieldManualScreen extends CoreContainerScreen<FieldManualMenu> {
         int by = y + 32;
         Component heading = shown.recipe() == null
                 ? Component.translatable("book.arcturrets." + shown.key() + ".title")
-                : stack(shown.recipe().result()).getHoverName();
+                : menu.shown.getItem(9).getHoverName();
         canvas.text(heading, bx, y + 14, color);
         canvas.fill(bx, y + 25, x + WIDTH - 10, y + 26, ACCENT);
         if (shown.recipe() != null) {
