@@ -1,10 +1,11 @@
 {
-  "stage": "created",
+  "stage": "tested",
   "id": "arcturrets",
   "name": "Arc Turrets",
   "repo": "ItMeCasey/ArcTurrets",
   "private": false,
   "approved": "yes",
   "module": "neoforge-26.3",
-  "core": true
+  "core": true,
+  "tested_commit": "6f7734cb17022715d1c103108010da6b14242273"
 }
