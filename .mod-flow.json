@@ -1,0 +1,10 @@
+{
+  "stage": "created",
+  "id": "arcturrets",
+  "name": "Arc Turrets",
+  "repo": "ItMeCasey/ArcTurrets",
+  "private": false,
+  "approved": "yes",
+  "module": "neoforge-26.3",
+  "core": true
+}
