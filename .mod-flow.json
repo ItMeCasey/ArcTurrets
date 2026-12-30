@@ -1,5 +1,5 @@
 {
-  "stage": "curseforge",
+  "stage": "ci",
   "id": "arcturrets",
   "name": "Arc Turrets",
   "repo": "ItMeCasey/ArcTurrets",
