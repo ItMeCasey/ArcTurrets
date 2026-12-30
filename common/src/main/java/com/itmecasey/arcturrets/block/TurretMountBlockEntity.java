@@ -707,8 +707,7 @@ public class TurretMountBlockEntity extends BaseContainerBlockEntity implements 
                     if (level.isEmptyBlock(p)) {
                         for (Direction d : Direction.values()) {
                             BlockPos neighbor = p.relative(d);
-                            if (level.getBlockState(neighbor).ignitedByLava()
-                                    || level.getBlockState(neighbor).isFlammable(level, neighbor, d.getOpposite())) {
+                            if (level.getBlockState(neighbor).isFlammable(level, neighbor, d.getOpposite())) {
                                 level.setBlock(p, net.minecraft.world.level.block.Blocks.FIRE.defaultBlockState(), 3);
                                 break;
                             }
