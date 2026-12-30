@@ -20,6 +20,7 @@ public class TurretMountItem extends BlockItem {
     }
 
     @Override
+    @SuppressWarnings("deprecation")
     public void appendHoverText(ItemStack stack, TooltipContext context, TooltipDisplay display,
                                 Consumer<Component> tooltip, TooltipFlag flag) {
         String barrelId = stack.get(ModContent.BARREL);

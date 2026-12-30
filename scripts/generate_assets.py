@@ -169,13 +169,13 @@ def bake_models(atlas_name, models_dict, out_dir):
 def make_turret_mount():
     """Stepped Arc Driller plinth + heavy riveted gunmetal mount pedestal + copper coil ring + cyan status strip."""
     e = []
-    # Plinth (3 stacked slabs + 4 corner feet)
+    # Plinth (3 stacked slabs + 4 corner feet, slightly inset/proud to avoid coplanar z-fighting)
     e.append(box(1.5, 0.0, 1.5, 14.5, 0.6, 14.5, "black"))
     e.append(box(1.0, 0.6, 1.0, 15.0, 1.8, 15.0, "metal"))
     e.append(box(2.0, 1.8, 2.0, 14.0, 2.4, 14.0, "dark"))
     for fx, fz in [(0.6, 0.6), (13.4, 0.6), (0.6, 13.4), (13.4, 13.4)]:
-        e.append(box(fx, 0.0, fz, fx + 2.0, 2.4, fz + 2.0, "trim"))
-        e.append(box(fx + 0.4, 2.4, fz + 0.4, fx + 1.6, 3.0, fz + 1.6, "steel"))
+        e.append(box(fx, 0.04, fz, fx + 2.0, 2.44, fz + 2.0, "trim"))
+        e.append(box(fx + 0.4, 2.44, fz + 0.4, fx + 1.6, 3.04, fz + 1.6, "steel"))
     # Hazard band collar
     e.append(box(2.8, 2.4, 2.8, 13.2, 3.2, 13.2, "hazard"))
     # Main pedestal body
@@ -256,11 +256,11 @@ def make_tesla_barrel():
     # Thick stacked Tesla copper rings
     for z in (7.2, 8.6, 10.0, 11.4):
         e.append(box(4.6, 4.6, z, 11.4, 11.4, z + 0.7, "copper"))
-    # Brass prong cage
-    for px, py in [(5.4, 5.4), (9.6, 5.4), (5.4, 9.6), (9.6, 9.6)]:
-        e.append(box(px, py, 11.8, px + 1.0, py + 1.0, 14.8, "gold"))
+    # Brass prong cage (offset inward/outward so no coplanar faces with coils)
+    for px, py in [(5.45, 5.45), (9.55, 5.45), (5.45, 9.55), (9.55, 9.55)]:
+        e.append(box(px, py, 12.15, px + 1.0, py + 1.0, 14.8, "gold"))
     # Glowing cyan corona orb
-    e.append(box(6.4, 6.4, 13.0, 9.6, 9.6, 15.6, "cyan"))
+    e.append(box(6.4, 6.4, 13.25, 9.6, 9.6, 15.6, "cyan"))
     return e
 
 def make_pulse_barrel():
@@ -270,10 +270,10 @@ def make_pulse_barrel():
     e.append(box(4.5, 5.5, 2.4, 11.5, 10.5, 3.6, "trim"))
     e.append(box(5.0, 6.0, 6.2, 11.0, 10.0, 7.2, "bronze"))
     # Twin stubby rapid barrels
-    e.append(box(5.2, 7.0, 7.2, 7.0, 9.0, 14.6, "steel"))
-    e.append(box(9.0, 7.0, 7.2, 10.8, 9.0, 14.6, "steel"))
-    e.append(box(5.5, 7.3, 14.2, 6.7, 8.7, 15.2, "emerald"))
-    e.append(box(9.3, 7.3, 14.2, 10.5, 8.7, 15.2, "emerald"))
+    e.append(box(5.2, 7.0, 7.25, 7.0, 9.0, 14.6, "steel"))
+    e.append(box(9.0, 7.0, 7.25, 10.8, 9.0, 14.6, "steel"))
+    e.append(box(5.5, 7.3, 14.6, 6.7, 8.7, 15.3, "emerald"))
+    e.append(box(9.3, 7.3, 14.6, 10.5, 8.7, 15.3, "emerald"))
     # Copper heat-sink fins
     for z in (8.2, 9.6, 11.0, 12.4):
         e.append(box(4.8, 6.6, z, 11.2, 9.4, z + 0.5, "copper"))
@@ -300,13 +300,13 @@ def make_cryo_barrel():
 
 def make_mount_frame():
     e = [
-        box(2, 2, 2, 14, 4, 14, "metal"),
-        box(2, 2, 2, 4, 10, 4, "trim"),
-        box(12, 2, 2, 14, 10, 4, "trim"),
-        box(2, 2, 12, 4, 10, 14, "trim"),
-        box(12, 2, 12, 14, 10, 14, "trim"),
-        box(4, 8, 4, 12, 9.5, 12, "hazard"),
-        box(5, 4, 5, 11, 8, 11, "dark"),
+        box(2.0, 2.0, 2.0, 14.0, 4.0, 14.0, "metal"),
+        box(1.9, 1.9, 1.9, 4.0, 10.0, 4.0, "trim"),
+        box(12.0, 1.9, 1.9, 14.1, 10.0, 4.0, "trim"),
+        box(1.9, 1.9, 12.0, 4.0, 10.0, 14.1, "trim"),
+        box(12.0, 1.9, 12.0, 14.1, 10.0, 14.1, "trim"),
+        box(4.0, 8.0, 4.0, 12.0, 9.5, 12.0, "hazard"),
+        box(5.0, 4.0, 5.0, 11.0, 8.0, 11.0, "dark"),
     ]
     return e
 

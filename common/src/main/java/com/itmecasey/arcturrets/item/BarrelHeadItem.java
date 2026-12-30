@@ -23,6 +23,7 @@ public class BarrelHeadItem extends Item {
     }
 
     @Override
+    @SuppressWarnings("deprecation")
     public void appendHoverText(ItemStack stack, TooltipContext context, TooltipDisplay display,
                                 Consumer<Component> tooltip, TooltipFlag flag) {
         tooltip.accept(Component.translatable("tooltip.arcturrets.barrel." + barrel.name().toLowerCase(java.util.Locale.ROOT))
