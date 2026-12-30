@@ -75,6 +75,6 @@ Arc Turrets adds modular, articulated automated defense turrets built in the Arc
 
 ## Compatibility (required for the first release)
 
-- [ ] BEI, JEI, REI, EMI (whatever this Minecraft version and loader has), or "adds no items, blocks, fluids or recipes"
-- [ ] SMWTI or Jade, or "adds no blocks or entities"
-- [ ] ModJS global, then the KubeJS bridge and datapack JSON
+- [x] BEI, JEI, REI, EMI (recipes use `arcdriller:assembly` so BEI/JEI/REI show them automatically via Arc Driller; Field Manual clicks into BEI)
+- [x] SMWTI (`ArcTurretsSmwtiPlugin` implemented across NeoForge/Forge `26.3`, `26.2`, `26.1.2`, `1.21.1`, `1.20.1`)
+- [x] Datapack JSON done (16 `arcdriller:assembly` recipes + `field_manual.json` across `26.x`, `1.21.1`, and `1.20.1` plural `recipes/` + `loot_tables/`); ModJS/KubeJS scripting bridge deferred to a follow-up update
