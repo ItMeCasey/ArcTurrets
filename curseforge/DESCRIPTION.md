@@ -1,6 +1,6 @@
 ![Arc Turrets](https://raw.githubusercontent.com/ItMeCasey/ArcTurrets/main/branding/banners/banner.png)
 
-[![Wiki](https://img.shields.io/badge/Wiki-Read-2ea44f)](https://itmecasey.com/wiki/arcturrets/) [![GitHub](https://img.shields.io/badge/GitHub-Source-181717?logo=github&logoColor=white)](https://github.com/ItMeCasey/ArcTurrets)
+[![Wiki](https://img.shields.io/badge/Wiki-Read-2ea44f)](https://itmecasey.com/wiki/arcturrets/) [![GitHub](https://img.shields.io/badge/GitHub-Source-181717?logo=github&logoColor=white)](https://github.com/ItMeCasey/ArcTurrets) [![Discord](https://img.shields.io/badge/Discord-Join-5865F2?logo=discord&logoColor=white)](https://discord.gg/CyfMf5B2Fk)
 
 &nbsp;
 

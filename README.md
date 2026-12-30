@@ -6,6 +6,7 @@ Modular articulated defense turrets built in the Arc Driller style, powered by F
 
 ## Links
 - **Wiki:** https://itmecasey.com/wiki/arcturrets/
+- **Discord:** https://discord.gg/CyfMf5B2Fk
 - **Issues:** https://github.com/ItMeCasey/ArcTurrets/issues
 - **License:** MIT
 
