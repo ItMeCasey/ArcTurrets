@@ -102,4 +102,5 @@ var generateModMetadata = tasks.register('generateModMetadata', ProcessResources
     into 'build/generated/sources/modMetadata'
 }
 sourceSets.main.resources.srcDir generateModMetadata
+sourceSets.main.output.resourcesDir = sourceSets.main.java.destinationDirectory.get().asFile
 tasks.named('processResources') { duplicatesStrategy = DuplicatesStrategy.EXCLUDE }
