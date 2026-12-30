@@ -18,6 +18,7 @@ sourceSets {
     main {
         java.srcDir '../common/src/main/java'
         resources.srcDir '../common/src/main/resources'
+        java.exclude '**/compat/smwti/**'
         // The headless self test only exists with -PdevTools; release jars never contain it.
         if (project.hasProperty('devTools')) {
             java.srcDir 'src/dev/java'
@@ -82,9 +83,6 @@ dependencies {
     implementation "com.itmecasey:barelycore:${minecraft_version}-neoforge-${barelycore_version}"
     implementation "com.itmecasey:arcdriller:${minecraft_version}-neoforge-${arcdriller_version}"
     implementation "com.itmecasey:arceffects:${minecraft_version}-neoforge-${arceffects_version}"
-
-    compileOnly "com.itmecasey:bei-api:${minecraft_version}-neoforge-${bei_api_version}"
-    compileOnly "com.itmecasey:smwti-api:${minecraft_version}-neoforge-${smwti_api_version}"
 
     if (project.hasProperty('extraModsDir')) {
         localRuntime fileTree(project.property('extraModsDir')) { include '*.jar' }

@@ -4,6 +4,7 @@ import com.itmecasey.arcdriller.Augments;
 import com.itmecasey.arcturrets.BarrelType;
 import com.itmecasey.arcturrets.ModContent;
 import com.itmecasey.arcturrets.Names;
+import com.itmecasey.arcturrets.VersionCompat;
 import com.itmecasey.arcturrets.block.TurretMountBlockEntity;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
@@ -137,7 +138,7 @@ public final class TurretRenderer implements BlockEntityRenderer<TurretMountBloc
         applyFaceRotation(poseStack, state.facing);
 
         poseStack.translate(0.0F, -0.05F, 0.0F);
-        poseStack.rotateDegrees(Axis.YP, state.yaw);
+        VersionCompat.rotate(poseStack, Axis.YP, state.yaw);
 
         poseStack.pushPose();
         poseStack.scale(0.68F, 0.68F, 0.68F);
@@ -148,7 +149,7 @@ public final class TurretRenderer implements BlockEntityRenderer<TurretMountBloc
         for (int i = 0; i < count; i++) {
             float angle = (360.0F / Math.max(1, count)) * i;
             poseStack.pushPose();
-            poseStack.rotateDegrees(Axis.YP, angle);
+            VersionCompat.rotate(poseStack, Axis.YP, angle);
             poseStack.translate(0.0F, 0.04F, 0.27F);
             poseStack.scale(0.26F, 0.26F, 0.26F);
             state.attachments[i].submit(poseStack, collector, state.lightCoords, OverlayTexture.NO_OVERLAY, 0);
@@ -158,7 +159,7 @@ public final class TurretRenderer implements BlockEntityRenderer<TurretMountBloc
         if (state.hasBarrel) {
             poseStack.pushPose();
             poseStack.translate(0.0F, 0.14F, 0.0F);
-            poseStack.rotateDegrees(Axis.XP, -state.pitch);
+            VersionCompat.rotate(poseStack, Axis.XP, -state.pitch);
             poseStack.translate(0.0F, 0.0F, 0.16F - state.recoil * 0.25F);
             poseStack.scale(0.88F, 0.88F, 0.88F);
             state.barrel.submit(poseStack, collector, state.lightCoords, OverlayTexture.NO_OVERLAY, 0);
@@ -171,19 +172,19 @@ public final class TurretRenderer implements BlockEntityRenderer<TurretMountBloc
     private static void applyFaceRotation(PoseStack poseStack, Direction facing) {
         switch (facing) {
             case UP -> { }
-            case DOWN -> poseStack.rotateDegrees(Axis.XP, 180.0F);
-            case NORTH -> poseStack.rotateDegrees(Axis.XP, 90.0F);
+            case DOWN -> VersionCompat.rotate(poseStack, Axis.XP, 180.0F);
+            case NORTH -> VersionCompat.rotate(poseStack, Axis.XP, 90.0F);
             case SOUTH -> {
-                poseStack.rotateDegrees(Axis.YP, 180.0F);
-                poseStack.rotateDegrees(Axis.XP, 90.0F);
+                VersionCompat.rotate(poseStack, Axis.YP, 180.0F);
+                VersionCompat.rotate(poseStack, Axis.XP, 90.0F);
             }
             case EAST -> {
-                poseStack.rotateDegrees(Axis.YP, 90.0F);
-                poseStack.rotateDegrees(Axis.XP, 90.0F);
+                VersionCompat.rotate(poseStack, Axis.YP, 90.0F);
+                VersionCompat.rotate(poseStack, Axis.XP, 90.0F);
             }
             case WEST -> {
-                poseStack.rotateDegrees(Axis.YP, -90.0F);
-                poseStack.rotateDegrees(Axis.XP, 90.0F);
+                VersionCompat.rotate(poseStack, Axis.YP, -90.0F);
+                VersionCompat.rotate(poseStack, Axis.XP, 90.0F);
             }
         }
     }

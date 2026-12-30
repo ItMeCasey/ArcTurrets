@@ -1,6 +1,7 @@
 package com.itmecasey.arcturrets.client;
 
 import com.itmecasey.arcturrets.ModContent;
+import com.itmecasey.arcturrets.VersionCompat;
 import com.itmecasey.arcturrets.block.SiegeCannonBlockEntity;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
@@ -68,8 +69,8 @@ public class SiegeCannonRenderer implements BlockEntityRenderer<SiegeCannonBlock
     public void submit(State state, PoseStack poseStack, SubmitNodeCollector collector, CameraRenderState camera) {
         poseStack.pushPose();
         poseStack.translate(0.5F, 1.45F, 0.5F);
-        poseStack.rotateDegrees(Axis.YP, state.yaw);
-        poseStack.rotateDegrees(Axis.XP, -state.pitch);
+        VersionCompat.rotate(poseStack, Axis.YP, state.yaw);
+        VersionCompat.rotate(poseStack, Axis.XP, -state.pitch);
         poseStack.translate(0.0F, 0.0F, 0.45F - state.recoil * 0.55F);
         // Oversized dreadnought scale (bigger than 2.6 blocks long!)
         poseStack.scale(2.8F, 2.3F, 3.2F);

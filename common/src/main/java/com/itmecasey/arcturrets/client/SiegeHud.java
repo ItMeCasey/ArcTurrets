@@ -1,5 +1,6 @@
 package com.itmecasey.arcturrets.client;
 
+import com.itmecasey.arcturrets.VersionCompat;
 import com.itmecasey.arcturrets.block.SiegeCannonBlockEntity;
 import com.itmecasey.barelycore.api.client.Canvas;
 import net.minecraft.client.Minecraft;
@@ -58,7 +59,7 @@ public final class SiegeHud {
     public static void render(Canvas canvas, float partialTick) {
         Minecraft mc = Minecraft.getInstance();
         SiegeCannonBlockEntity cannon = findCannon(mc);
-        if (cannon == null || mc.gui.screen() != null) {
+        if (cannon == null || VersionCompat.hasScreen(mc)) {
             return;
         }
         int cx = mc.getWindow().getGuiScaledWidth() / 2;

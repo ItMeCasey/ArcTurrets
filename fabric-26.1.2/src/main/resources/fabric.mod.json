@@ -7,6 +7,7 @@
   "authors": ["${mod_authors}"],
   "license": "${mod_license}",
   "icon": "icon.png",
+  "accessWidener": "arcturrets.accesswidener",
   "environment": "*",
   "entrypoints": {
     "main": ["com.itmecasey.arcturrets.fabric.FabricEntry"],

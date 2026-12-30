@@ -17,6 +17,7 @@ sourceSets {
     main {
         java.srcDir '../common/src/main/java'
         resources.srcDir '../common/src/main/resources'
+        java.exclude '**/compat/smwti/**'
         if (project.hasProperty('devTools')) {
             java.srcDir 'src/dev/java'
         }
@@ -65,8 +66,6 @@ dependencies {
     implementation "com.itmecasey:barelycore:${minecraft_version}-forge-${barelycore_version}"
     implementation "com.itmecasey:arcdriller:${minecraft_version}-forge-${arcdriller_version}"
     implementation "com.itmecasey:arceffects:${minecraft_version}-forge-${arceffects_version}"
-    compileOnly "com.itmecasey:bei-api:${minecraft_version}-forge-${bei_api_version}"
-    compileOnly "com.itmecasey:smwti-api:${minecraft_version}-forge-${smwti_api_version}"
 
     testImplementation platform('org.junit:junit-bom:5.11.4')
     testImplementation 'org.junit.jupiter:junit-jupiter'

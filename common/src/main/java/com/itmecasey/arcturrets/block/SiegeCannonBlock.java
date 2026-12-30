@@ -26,6 +26,11 @@ public class SiegeCannonBlock extends BaseEntityBlock {
         super(properties);
     }
 
+    // Kept without @Override so common/ compiles on both 26.1.2/26.2 (abstract) and 26.3/26.4 (removed).
+    protected com.mojang.serialization.MapCodec<? extends BaseEntityBlock> codec() {
+        return com.mojang.serialization.MapCodec.unit(() -> this);
+    }
+
     @Override
     protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
         return SHAPE;

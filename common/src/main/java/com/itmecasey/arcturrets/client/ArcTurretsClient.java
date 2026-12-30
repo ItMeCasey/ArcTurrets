@@ -2,6 +2,7 @@ package com.itmecasey.arcturrets.client;
 
 import com.itmecasey.arcturrets.Menus;
 import com.itmecasey.arcturrets.ModContent;
+import com.itmecasey.arcturrets.VersionCompat;
 import com.itmecasey.arcturrets.item.FieldManualItem;
 import com.itmecasey.barelycore.api.client.BarelyCoreClient;
 import net.minecraft.client.Minecraft;
@@ -25,12 +26,12 @@ public final class ArcTurretsClient {
             if (fireDelay[0] > 0) {
                 fireDelay[0]--;
             }
-            if (SiegeHud.isPiloting(mc) && mc.gui.screen() == null && mc.options.keyAttack.isDown() && fireDelay[0] <= 0) {
+            if (SiegeHud.isPiloting(mc) && !VersionCompat.hasScreen(mc) && mc.options.keyAttack.isDown() && fireDelay[0] <= 0) {
                 com.itmecasey.barelycore.api.network.BarelyCorePayloads.sendToServer(
                         com.itmecasey.arcturrets.net.SiegeFirePayload.INSTANCE);
                 fireDelay[0] = 6;
             }
         });
-        FieldManualItem.openClient = () -> Minecraft.getInstance().gui.setScreen(new FieldManualScreen());
+        FieldManualItem.openClient = () -> VersionCompat.openScreen(Minecraft.getInstance(), new FieldManualScreen());
     }
 }

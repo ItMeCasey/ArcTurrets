@@ -16,6 +16,7 @@ java.toolchain.languageVersion = JavaLanguageVersion.of(25)
 sourceSets {
     main {
         java.srcDir '../common/src/main/java'
+        java.srcDir '../version-26.2/src/main/java'
         resources.srcDir '../common/src/main/resources'
         // Exclude optional Forge/NeoForge-only SMWTI plugin on Fabric
         java.exclude '**/compat/smwti/**'
