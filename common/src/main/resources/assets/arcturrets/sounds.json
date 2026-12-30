@@ -1,8 +1,11 @@
 {
-  "turret_railgun": { "sounds": ["arcturrets:turret_railgun"] },
-  "turret_tesla":   { "sounds": ["arcturrets:turret_tesla"] },
-  "turret_pulse":   { "sounds": ["arcturrets:turret_pulse"] },
-  "turret_cryo":    { "sounds": ["arcturrets:turret_cryo"] },
-  "turret_lock":    { "sounds": ["arcturrets:turret_lock"] },
-  "turret_swap":    { "sounds": ["arcturrets:turret_swap"] }
+  "turret_railgun":      { "sounds": ["arcturrets:turret_railgun"] },
+  "turret_tesla":        { "sounds": ["arcturrets:turret_tesla"] },
+  "turret_pulse":        { "sounds": ["arcturrets:turret_pulse"] },
+  "turret_cryo":         { "sounds": ["arcturrets:turret_cryo"] },
+  "turret_missile":      { "sounds": ["arcturrets:turret_missile"] },
+  "turret_flamethrower": { "sounds": ["arcturrets:turret_flamethrower"] },
+  "turret_siege":        { "sounds": ["arcturrets:turret_siege"] },
+  "turret_lock":         { "sounds": ["arcturrets:turret_lock"] },
+  "turret_swap":         { "sounds": ["arcturrets:turret_swap"] }
 }

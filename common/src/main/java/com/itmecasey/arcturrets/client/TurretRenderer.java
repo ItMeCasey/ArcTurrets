@@ -172,8 +172,8 @@ public final class TurretRenderer implements BlockEntityRenderer<TurretMountBloc
         switch (facing) {
             case UP -> { }
             case DOWN -> poseStack.rotateDegrees(Axis.XP, 180.0F);
-            case SOUTH -> poseStack.rotateDegrees(Axis.XP, 90.0F);
-            case NORTH -> {
+            case NORTH -> poseStack.rotateDegrees(Axis.XP, 90.0F);
+            case SOUTH -> {
                 poseStack.rotateDegrees(Axis.YP, 180.0F);
                 poseStack.rotateDegrees(Axis.XP, 90.0F);
             }

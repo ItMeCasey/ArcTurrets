@@ -79,6 +79,8 @@ public class TurretMountBlockEntity extends BaseContainerBlockEntity implements 
 
     private float targetYaw;
     private float targetPitch;
+    private float aimYaw;
+    private float aimPitch;
     private float renderYaw;
     private float renderPitch;
     private float prevRenderYaw;
@@ -93,6 +95,30 @@ public class TurretMountBlockEntity extends BaseContainerBlockEntity implements 
     private int wirelessTimer;
     @Nullable
     private BlockPos cachedCharger;
+
+    private static final class HomingMissile {
+        Vec3 pos;
+        Vec3 vel;
+        final int targetId;
+        final int color;
+        final float damage;
+        final int stunTicks;
+        final int looting;
+        int life;
+
+        HomingMissile(Vec3 pos, Vec3 vel, int targetId, int color, float damage, int stunTicks, int looting) {
+            this.pos = pos;
+            this.vel = vel;
+            this.targetId = targetId;
+            this.color = color;
+            this.damage = damage;
+            this.stunTicks = stunTicks;
+            this.looting = looting;
+            this.life = 80;
+        }
+    }
+
+    private final List<HomingMissile> activeMissiles = new ArrayList<>();
 
     private final ContainerData data = new ContainerData() {
         @Override
@@ -329,7 +355,7 @@ public class TurretMountBlockEntity extends BaseContainerBlockEntity implements 
 
     public Vec3 muzzleWorld(BarrelType type) {
         Direction dir = facing();
-        double[] forward = TurretKinematics.localDirToWorld(dir.getStepX(), dir.getStepY(), dir.getStepZ(), targetYaw, targetPitch);
+        double[] forward = TurretKinematics.localDirToWorld(dir.getStepX(), dir.getStepY(), dir.getStepZ(), aimYaw, aimPitch);
         double len = type == BarrelType.RAILGUN ? 0.72 : 0.58;
         return pivotWorld().add(forward[0] * len, forward[1] * len, forward[2] * len);
     }
@@ -374,6 +400,7 @@ public class TurretMountBlockEntity extends BaseContainerBlockEntity implements 
         if (turret.recoil > 0.0F) {
             turret.recoil = Math.max(0.0F, turret.recoil - 0.06F);
         }
+        turret.tickMissiles(serverLevel);
 
         BarrelType type = turret.barrel();
         Map<String, Integer> chips = turret.chipMap();
@@ -402,9 +429,11 @@ public class TurretMountBlockEntity extends BaseContainerBlockEntity implements 
             }
             // Gentle idle scan sweep
             turret.scanTimer++;
+            turret.targetYaw = TurretKinematics.wrapDegrees((float) (Math.sin(turret.scanTimer * 0.045) * 65.0));
+            turret.targetPitch = 10.0F;
+            turret.aimYaw = TurretKinematics.lerpAngle(turret.aimYaw, turret.targetYaw, 0.12F);
+            turret.aimPitch = turret.aimPitch + (turret.targetPitch - turret.aimPitch) * 0.12F;
             if (turret.scanTimer % 6 == 0) {
-                turret.targetYaw = TurretKinematics.wrapDegrees((float) (Math.sin(turret.scanTimer * 0.045) * 65.0));
-                turret.targetPitch = 10.0F;
                 turret.syncClient();
             }
             return;
@@ -419,13 +448,23 @@ public class TurretMountBlockEntity extends BaseContainerBlockEntity implements 
         turret.targetYaw = angles.yawDeg();
         turret.targetPitch = angles.pitchDeg();
 
+        // Slew server aim toward target at a physical turn rate scaled by Speed chips
+        float turnStep = 10.0F + TurretUpgrades.tier(chips, "speed") * 3.0F;
+        float yawDiff = TurretKinematics.wrapDegrees(turret.targetYaw - turret.aimYaw);
+        float pitchDiff = turret.targetPitch - turret.aimPitch;
+        turret.aimYaw = TurretKinematics.wrapDegrees(turret.aimYaw + Math.clamp(yawDiff, -turnStep, turnStep));
+        turret.aimPitch = turret.aimPitch + Math.clamp(pitchDiff, -turnStep, turnStep);
+        boolean aimed = Math.abs(yawDiff) <= 14.0F && Math.abs(pitchDiff) <= 14.0F;
+
         if (newLock) {
-            turret.playSound(serverLevel, ModContent.TURRET_LOCK, 0.35F, 1.15F);
+            turret.playSound(serverLevel, ModContent.TURRET_LOCK, 0.22F, 1.15F);
+            turret.syncClient();
+        } else if (serverLevel.getGameTime() % 4L == 0L) {
             turret.syncClient();
         }
 
         int shotCost = TurretUpgrades.energyPerShot(type, chips);
-        if (turret.cooldown <= 0 && turret.energy() >= shotCost) {
+        if (aimed && turret.cooldown <= 0 && turret.energy() >= shotCost) {
             turret.fireAt(serverLevel, type, target, chips, shotCost);
             turret.cooldown = TurretUpgrades.fireInterval(type, chips, turret.overdriveStacks);
             if (type == BarrelType.PULSE) {
@@ -587,7 +626,7 @@ public class TurretMountBlockEntity extends BaseContainerBlockEntity implements 
                         .color(rgb)
                         .from(Anchor.at(muzzle))
                         .to(Anchor.middle(target))
-                        .life(5)
+                        .life(28)
                         .silent()
                         .play(level);
                 boolean wasAlive = target.isAlive();
@@ -610,8 +649,126 @@ public class TurretMountBlockEntity extends BaseContainerBlockEntity implements 
                 applyStun(target, stunTicks);
                 grantLootingBonus(level, wasAlive, target, TurretUpgrades.lootingLevel(chips));
             }
+            case MISSILE -> {
+                // Launch a real seeking energy missile upward that curves smoothly onto its target
+                Vec3 launchVel = new Vec3(
+                        (level.getRandom().nextDouble() - 0.5) * 0.18,
+                        0.42,
+                        (level.getRandom().nextDouble() - 0.5) * 0.18);
+                activeMissiles.add(new HomingMissile(muzzle, launchVel, target.getId(), rgb,
+                        damage, stunTicks, TurretUpgrades.lootingLevel(chips)));
+                ArcEffects.preset("burst")
+                        .color(rgb)
+                        .radius(0.9F)
+                        .from(Anchor.at(muzzle))
+                        .life(8)
+                        .silent()
+                        .play(level);
+            }
+            case FLAMETHROWER -> {
+                Vec3 dirVec = target.getBoundingBox().getCenter().subtract(muzzle).normalize();
+                double jetLen = Math.min(TurretUpgrades.range(type, chips), muzzle.distanceTo(target.getBoundingBox().getCenter()) + 2.0);
+                Vec3 tip = muzzle.add(dirVec.scale(jetLen));
+                ArcEffects.preset("flamethrower")
+                        .color(rgb)
+                        .from(Anchor.at(muzzle))
+                        .to(Anchor.at(tip))
+                        .life(10)
+                        .silent()
+                        .play(level);
+                // Ignite EVERY living entity in the flame cone — INCLUDING players!
+                AABB coneBox = new AABB(muzzle, tip).inflate(1.6);
+                for (LivingEntity victim : level.getEntitiesOfClass(LivingEntity.class, coneBox)) {
+                    if (!victim.isAlive() || victim.isSpectator()) {
+                        continue;
+                    }
+                    Vec3 to = victim.getBoundingBox().getCenter().subtract(muzzle);
+                    double proj = to.dot(dirVec);
+                    if (proj < -0.5 || proj > jetLen + 1.2) {
+                        continue;
+                    }
+                    Vec3 closest = muzzle.add(dirVec.scale(Math.max(0.0, proj)));
+                    if (closest.distanceToSqr(victim.getBoundingBox().getCenter()) <= 3.2) {
+                        victim.igniteForSeconds(6.0F);
+                        boolean wasAlive = victim.isAlive();
+                        if (!(victim instanceof Player) || victim.distanceToSqr(closest) <= 2.4) {
+                            victim.hurtServer(level, level.damageSources().onFire(), damage);
+                        }
+                        if (isValidTarget(victim, chips)) {
+                            applyStun(victim, stunTicks);
+                            grantLootingBonus(level, wasAlive, victim, TurretUpgrades.lootingLevel(chips));
+                        }
+                    }
+                }
+                // Ignite any flammable blocks along the stream
+                int steps = (int) Math.ceil(jetLen);
+                for (int s = 1; s <= steps; s++) {
+                    BlockPos p = BlockPos.containing(muzzle.add(dirVec.scale(s)));
+                    if (level.isEmptyBlock(p)) {
+                        for (Direction d : Direction.values()) {
+                            BlockPos neighbor = p.relative(d);
+                            if (level.getBlockState(neighbor).ignitedByLava()
+                                    || level.getBlockState(neighbor).isFlammable(level, neighbor, d.getOpposite())) {
+                                level.setBlock(p, net.minecraft.world.level.block.Blocks.FIRE.defaultBlockState(), 3);
+                                break;
+                            }
+                        }
+                    }
+                }
+            }
         }
-        playSound(level, ModContent.soundFor(type), 0.75F, 0.95F + level.getRandom().nextFloat() * 0.1F);
+        playSound(level, ModContent.soundFor(type), 0.38F, 0.94F + level.getRandom().nextFloat() * 0.12F);
+    }
+
+    private void tickMissiles(ServerLevel level) {
+        if (activeMissiles.isEmpty()) {
+            return;
+        }
+        var it = activeMissiles.iterator();
+        while (it.hasNext()) {
+            HomingMissile m = it.next();
+            m.life--;
+            Entity ent = level.getEntity(m.targetId);
+            Vec3 prev = m.pos;
+            if (ent instanceof LivingEntity target && target.isAlive()) {
+                Vec3 desired = target.getBoundingBox().getCenter().subtract(m.pos).normalize().scale(0.85);
+                m.vel = m.vel.lerp(desired, 0.22);
+            }
+            m.pos = m.pos.add(m.vel);
+            ArcEffects.preset("trail")
+                    .color(m.color)
+                    .width(1.3F)
+                    .from(Anchor.at(prev))
+                    .to(Anchor.at(m.pos))
+                    .life(8)
+                    .silent()
+                    .play(level);
+
+            boolean hit = false;
+            if (ent instanceof LivingEntity target && target.isAlive()
+                    && target.getBoundingBox().inflate(0.9).contains(m.pos)) {
+                hit = true;
+            }
+            if (hit || m.life <= 0) {
+                ArcEffects.preset("shockwave")
+                        .color(m.color)
+                        .radius(2.6F)
+                        .from(Anchor.at(m.pos))
+                        .life(14)
+                        .silent()
+                        .play(level);
+                AABB blast = new AABB(m.pos.x - 3.0, m.pos.y - 3.0, m.pos.z - 3.0,
+                        m.pos.x + 3.0, m.pos.y + 3.0, m.pos.z + 3.0);
+                Map<String, Integer> chips = chipMap();
+                for (LivingEntity victim : level.getEntitiesOfClass(LivingEntity.class, blast, e -> isValidTarget(e, chips))) {
+                    boolean wasAlive = victim.isAlive();
+                    victim.hurtServer(level, level.damageSources().magic(), m.damage);
+                    applyStun(victim, m.stunTicks);
+                    grantLootingBonus(level, wasAlive, victim, m.looting);
+                }
+                it.remove();
+            }
+        }
     }
 
     private void grantLootingBonus(ServerLevel level, boolean wasAlive, LivingEntity target, int lootingLevel) {
@@ -667,7 +824,8 @@ public class TurretMountBlockEntity extends BaseContainerBlockEntity implements 
     }
 
     private void playSound(ServerLevel level, net.minecraft.sounds.SoundEvent event, float volume, float pitch) {
-        float scaled = volume * (settings.volume() / 100.0F);
+        float muffler = (float) TurretUpgrades.volumeMultiplier(chipMap());
+        float scaled = volume * (settings.volume() / 100.0F) * muffler;
         if (scaled > 0.01F) {
             level.playSound(null, worldPosition, event, SoundSource.BLOCKS, scaled, pitch);
         }
@@ -725,9 +883,9 @@ public class TurretMountBlockEntity extends BaseContainerBlockEntity implements 
     public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
         CompoundTag tag = super.getUpdateTag(registries);
         saveWithoutMetadata(registries).forEach(tag::put);
-        tag.putFloat("ty", targetYaw);
-        tag.putFloat("tp", targetPitch);
-        tag.putInt("lock", lockedTargetId);
+        tag.putFloat("ty", aimYaw);
+        tag.putFloat("tp", aimPitch);
+        tag.putInt("target_id", lockedTargetId);
         tag.putFloat("rec", recoil);
         return tag;
     }
@@ -773,7 +931,9 @@ public class TurretMountBlockEntity extends BaseContainerBlockEntity implements 
         settings = new TurretSettings(enabled, redstone, color, volume, filter);
         targetYaw = input.getFloatOr("ty", 0.0F);
         targetPitch = input.getFloatOr("tp", 0.0F);
-        lockedTargetId = input.getIntOr("lock", -1);
+        aimYaw = targetYaw;
+        aimPitch = targetPitch;
+        lockedTargetId = input.getIntOr("target_id", -1);
         recoil = input.getFloatOr("rec", 0.0F);
     }
 }

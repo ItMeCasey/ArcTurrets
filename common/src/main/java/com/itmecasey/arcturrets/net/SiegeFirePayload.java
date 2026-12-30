@@ -1,0 +1,19 @@
+package com.itmecasey.arcturrets.net;
+
+import com.itmecasey.arcturrets.ModInfo;
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+import net.minecraft.resources.Identifier;
+
+/** C2S packet sent when the seated Siege Cannon pilot left-clicks to fire manually. */
+public record SiegeFirePayload() implements CustomPacketPayload {
+    public static final SiegeFirePayload INSTANCE = new SiegeFirePayload();
+    public static final Type<SiegeFirePayload> TYPE = new Type<>(Identifier.fromNamespaceAndPath(ModInfo.ID, "siege_fire"));
+    public static final StreamCodec<RegistryFriendlyByteBuf, SiegeFirePayload> CODEC = StreamCodec.unit(INSTANCE);
+
+    @Override
+    public Type<? extends CustomPacketPayload> type() {
+        return TYPE;
+    }
+}

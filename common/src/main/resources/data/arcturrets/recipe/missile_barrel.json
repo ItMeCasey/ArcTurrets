@@ -1,0 +1,22 @@
+{
+  "type": "arcdriller:assembly",
+  "category": "assembly",
+  "ingredients": [
+    {
+      "ingredient": "arcturrets:coil_housing",
+      "count": 2
+    },
+    {
+      "ingredient": "minecraft:firework_rocket",
+      "count": 4
+    },
+    {
+      "ingredient": "minecraft:gold_ingot",
+      "count": 2
+    }
+  ],
+  "result": {
+    "id": "arcturrets:missile_barrel",
+    "count": 1
+  }
+}

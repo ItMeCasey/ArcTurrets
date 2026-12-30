@@ -31,9 +31,10 @@ public final class ArcTurrets {
                     default -> ModContent.SETTINGS;
                 });
         register(Registries.SOUND_EVENT, Names.SOUNDS, name -> () -> ModContent.sounds().get(name));
-        register(Registries.BLOCK, Names.BLOCKS, name -> () -> ModContent.TURRET_MOUNT);
+        register(Registries.BLOCK, Names.BLOCKS, name -> () -> "siege_cannon".equals(name) ? ModContent.SIEGE_CANNON : ModContent.TURRET_MOUNT);
         register(Registries.ITEM, Names.ITEMS, name -> () -> ModContent.items().get(name));
-        register(Registries.BLOCK_ENTITY_TYPE, List.of("turret_mount"), name -> () -> ModContent.TURRET_ENTITY);
+        register(Registries.BLOCK_ENTITY_TYPE, List.of("turret_mount", "siege_cannon"),
+                name -> () -> "siege_cannon".equals(name) ? ModContent.SIEGE_ENTITY : ModContent.TURRET_ENTITY);
 
         // Register our 4 new upgrade chips with Arc Driller's Augment lookup
         for (String chip : Names.NEW_CHIPS) {
@@ -47,8 +48,20 @@ public final class ArcTurrets {
                 () -> ModContent.items().get("turret_mount"),
                 output -> ModContent.items().values().forEach(output::accept));
 
-        // Expose Forge Energy storage on every face of the turret mount
+        // Expose Forge Energy storage on every face of the turret mount and siege cannon
         BarelyCoreStorages.exposeEnergy(() -> ModContent.TURRET_ENTITY, (turret, side) -> turret.battery());
+        BarelyCoreStorages.exposeEnergy(() -> ModContent.SIEGE_ENTITY, (cannon, side) -> cannon.battery());
+
+        // C2S manual trigger payload for seated Siege Cannon pilots
+        com.itmecasey.barelycore.api.network.BarelyCorePayloads.playToServer(
+                com.itmecasey.arcturrets.net.SiegeFirePayload.TYPE,
+                com.itmecasey.arcturrets.net.SiegeFirePayload.CODEC,
+                (payload, player) -> {
+                    var cannon = com.itmecasey.arcturrets.block.SiegeCannonBlockEntity.riddenBy(player);
+                    if (cannon != null) {
+                        cannon.fireManual(player);
+                    }
+                });
     }
 
     @SuppressWarnings({"unchecked", "rawtypes"})

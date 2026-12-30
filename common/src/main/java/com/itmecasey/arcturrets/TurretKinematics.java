@@ -48,13 +48,13 @@ public final class TurretKinematics {
             lx = dx;
             ly = -dy;
             lz = -dz;
-        } else if (nz > 0) {
-            // South wall (+Z normal)
+        } else if (nz < 0) {
+            // North wall (-Z normal) — matches TurretRenderer Rx(90): (lx, ly, lz) -> (lx, -lz, ly)
             lx = dx;
             ly = dz;
             lz = -dy;
-        } else if (nz < 0) {
-            // North wall (-Z normal)
+        } else if (nz > 0) {
+            // South wall (+Z normal) — matches TurretRenderer Ry(180)*Rx(90): (lx, ly, lz) -> (-lx, -lz, -ly)
             lx = -dx;
             ly = -dz;
             lz = -dy;
@@ -89,9 +89,9 @@ public final class TurretKinematics {
             return new double[] {lx, ly, lz};
         } else if (ny < 0) {
             return new double[] {lx, -ly, -lz};
-        } else if (nz > 0) {
-            return new double[] {lx, -lz, ly};
         } else if (nz < 0) {
+            return new double[] {lx, -lz, ly};
+        } else if (nz > 0) {
             return new double[] {-lx, -lz, -ly};
         } else if (nx > 0) {
             return new double[] {ly, -lz, -lx};

@@ -72,11 +72,16 @@ public final class ModContent {
     public static final SoundEvent TURRET_TESLA = sound("turret_tesla");
     public static final SoundEvent TURRET_PULSE = sound("turret_pulse");
     public static final SoundEvent TURRET_CRYO = sound("turret_cryo");
+    public static final SoundEvent TURRET_MISSILE = sound("turret_missile");
+    public static final SoundEvent TURRET_FLAMETHROWER = sound("turret_flamethrower");
+    public static final SoundEvent TURRET_SIEGE = sound("turret_siege");
     public static final SoundEvent TURRET_LOCK = sound("turret_lock");
     public static final SoundEvent TURRET_SWAP = sound("turret_swap");
 
     public static final TurretMountBlock TURRET_MOUNT;
     public static final BlockEntityType<TurretMountBlockEntity> TURRET_ENTITY;
+    public static final com.itmecasey.arcturrets.block.SiegeCannonBlock SIEGE_CANNON;
+    public static final BlockEntityType<com.itmecasey.arcturrets.block.SiegeCannonBlockEntity> SIEGE_ENTITY;
     public static final FieldManualItem FIELD_MANUAL;
 
     static {
@@ -89,8 +94,19 @@ public final class ModContent {
                 .noOcclusion());
         TURRET_ENTITY = new BlockEntityType<>(TurretMountBlockEntity::new, Set.of(TURRET_MOUNT));
 
+        SIEGE_CANNON = new com.itmecasey.arcturrets.block.SiegeCannonBlock(BlockBehaviour.Properties.of()
+                .setId(ResourceKey.create(Registries.BLOCK, id("siege_cannon")))
+                .mapColor(MapColor.METAL)
+                .strength(4.5F, 12.0F)
+                .sound(SoundType.METAL)
+                .requiresCorrectToolForDrops()
+                .noOcclusion());
+        SIEGE_ENTITY = new BlockEntityType<>(com.itmecasey.arcturrets.block.SiegeCannonBlockEntity::new, Set.of(SIEGE_CANNON));
+
         ITEMS.put("turret_mount", new TurretMountItem(TURRET_MOUNT,
                 itemProps("turret_mount").stacksTo(1).useBlockDescriptionPrefix()));
+        ITEMS.put("siege_cannon", new net.minecraft.world.item.BlockItem(SIEGE_CANNON,
+                itemProps("siege_cannon").stacksTo(1).useBlockDescriptionPrefix()));
 
         for (BarrelType barrel : BarrelType.values()) {
             ITEMS.put(barrel.id(), new BarrelHeadItem(itemProps(barrel.id()).stacksTo(1), barrel));
@@ -105,6 +121,7 @@ public final class ModContent {
         ITEMS.put("looting_upgrade", new UpgradeChipItem(itemProps("looting_upgrade").stacksTo(5), "looting"));
         ITEMS.put("collector_upgrade", new UpgradeChipItem(itemProps("collector_upgrade").stacksTo(1), "collector"));
         ITEMS.put("static_stun_upgrade", new UpgradeChipItem(itemProps("static_stun_upgrade").stacksTo(5), "static_stun"));
+        ITEMS.put("muffler_upgrade", new UpgradeChipItem(itemProps("muffler_upgrade").stacksTo(5), "muffler"));
 
         FIELD_MANUAL = new FieldManualItem(itemProps("field_manual").stacksTo(1));
         ITEMS.put("field_manual", FIELD_MANUAL);
@@ -141,6 +158,8 @@ public final class ModContent {
             case TESLA -> TURRET_TESLA;
             case PULSE -> TURRET_PULSE;
             case CRYO -> TURRET_CRYO;
+            case MISSILE -> TURRET_MISSILE;
+            case FLAMETHROWER -> TURRET_FLAMETHROWER;
         };
     }
 }

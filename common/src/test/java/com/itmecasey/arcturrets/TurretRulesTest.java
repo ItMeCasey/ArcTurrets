@@ -43,6 +43,9 @@ class TurretRulesTest {
         assertEquals(3, TurretUpgrades.lootingLevel(maxed));
         assertTrue(TurretUpgrades.stunTicks(maxed) > 0);
         assertTrue(TurretUpgrades.bonusDamage(BarrelType.TESLA, maxed) > BarrelType.TESLA.baseDamage());
+        assertEquals(1.0, TurretUpgrades.volumeMultiplier(bare), 0.001);
+        assertTrue(TurretUpgrades.volumeMultiplier(Map.of("muffler", 2)) < 1.0);
+        assertEquals(0.0, TurretUpgrades.volumeMultiplier(Map.of("muffler", 5)), 0.001);
     }
 
     @Test

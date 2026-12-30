@@ -9,7 +9,7 @@ public record TurretSettings(boolean enabled, int redstoneMode, int color, int v
     public static final int DEFAULT_COLOR = 0x35D6F0;
 
     public static final TurretSettings DEFAULT = new TurretSettings(
-            true, REDSTONE_IGNORED, DEFAULT_COLOR, 70, TargetFilter.HOSTILES);
+            true, REDSTONE_IGNORED, DEFAULT_COLOR, 46, TargetFilter.HOSTILES);
 
     public enum TargetFilter {
         HOSTILES,

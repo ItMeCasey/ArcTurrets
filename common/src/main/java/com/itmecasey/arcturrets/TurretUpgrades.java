@@ -15,8 +15,14 @@ public final class TurretUpgrades {
     private static final int[] CAPACITY = {BASE_CAPACITY, 1_500_000, 3_000_000, 6_000_000, 12_000_000, 25_000_000};
     private static final double[] EFFICIENCY_MULT = {1.0, 0.88, 0.76, 0.64, 0.52, 0.40};
     private static final double[] SPEED_ENERGY_PENALTY = {1.0, 1.08, 1.18, 1.30, 1.45, 1.62};
+    private static final double[] MUFFLER_VOLUME = {1.0, 0.78, 0.56, 0.36, 0.18, 0.0};
 
     private TurretUpgrades() {
+    }
+
+    /** Volume multiplier from fitted Muffler upgrade chips (tier 5 = completely silent). */
+    public static double volumeMultiplier(Map<String, Integer> chips) {
+        return MUFFLER_VOLUME[tier(chips, "muffler")];
     }
 
     public static int tier(Map<String, Integer> chips, String name) {
